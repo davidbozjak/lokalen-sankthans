@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Evanemanglokalen Sankt Hans Gränd i Lund</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .calendar-container {
+            position: relative;
+            padding-bottom: 85%; /* Aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .calendar-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Top section with title, image, and text -->
+    <div class="header-section">
+
+        <h1>Lokalen Sankt Hans Gränd Lund</h1>
+
+        <img src="lokalen_inside.jpg" alt="Event Banner">
+
+        <p>Hej! Det här är info sida för evanemanglokalen vid Sankt Hans Gränd 58 i Lund.</p>
+
+        <p>Ni kan boka lokal genom att skicka ett mejl till <a href="mailto:boka.lokal.offerkallangranden@gmail.com">boka.lokal.offerkallangranden@gmail.com</a></p>
+
+        <p></p>Lokalen bokas alltid per dygn, från kl12 tills kl12 följande dag. Du ansvarar för allt städning och städning ska vara klar innan kl12.</p> 
+        
+        <p>Du kan kika på kalendern att se om lokalen är redan bokat för dagen du är intresserad i, men info som visas är bara preliminär. Din bokning kan alltid nekas och är först slutgiltig när du skriver på avtalet och swishar hyran.</p>
+
+        <p><b>OBS: Bara boende på Sankt Hans Gränd kan boka lokal.</b></p>
+
+    </div>
+
+    <!-- Calendar embed -->
+    <div class="calendar-container">
+        <iframe src="https://calendar.google.com/calendar/embed?src=boka.lokal.offerkallangranden%40gmail.com&ctz=Europe%2FStockholm&showTitle=0&showTabs=0&showPrint=0" style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+    </div>
+
+</div>
+
+</body>
+</html>
