@@ -1,85 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
-    <title>Evanemanglokalen Sankt Hans Gränd i Lund</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3eb">
+    <title>Lokalen på Sankt Hans Gränd i Lund</title>
 
     <style>
+        :root {
+            color-scheme: light;
+            --page: #f6f3eb;
+            --surface: #fffefa;
+            --ink: #263b32;
+            --muted: #64736a;
+            --green: #355b48;
+            --green-dark: #294737;
+            --clay: #b65f43;
+            --line: #e4e3d8;
+            --shadow: 0 12px 32px rgba(38, 59, 50, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 0;
-            background: #f7f7f7;
-            color: #333;
+            background: var(--page);
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+            line-height: 1.65;
         }
 
         .container {
-            max-width: 900px;
+            width: min(100% - 40px, 1040px);
             margin: 0 auto;
-            padding: 20px;
         }
 
-        .header-section {
+        .site-header {
+            padding: 48px 0 34px;
             text-align: center;
-            margin-bottom: 40px;
         }
 
-        .header-section img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-top: 20px;
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--clay);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            font-weight: 500;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+        }
+
+        .intro {
+            max-width: 620px;
+            margin: 0 auto 24px;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border: 1px solid var(--green);
+            border-radius: 999px;
+            background: var(--green);
+            color: #fffefa;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 160ms ease, border-color 160ms ease;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            border-color: var(--green-dark);
+            background: var(--green-dark);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--green);
+        }
+
+        .button-secondary:hover,
+        .button-secondary:focus-visible {
+            background: #e8eee8;
+            color: var(--green-dark);
+        }
+
+        main {
+            padding-bottom: 56px;
+        }
+
+        .calendar-section,
+        .details-card,
+        .photo-card {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        .calendar-section {
+            padding: clamp(18px, 4vw, 32px);
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2,
+        .details-card h2 {
+            margin-bottom: 4px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.55rem, 3vw, 2rem);
+            font-weight: 500;
+            line-height: 1.25;
+        }
+
+        .section-heading p {
+            margin-bottom: 0;
+            color: var(--muted);
         }
 
         .calendar-container {
             position: relative;
-            padding-bottom: 85%; /* Aspect ratio */
-            height: 0;
+            min-height: 580px;
             overflow: hidden;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
         }
 
         .calendar-container iframe {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             border: 0;
+        }
+
+        .below-calendar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .details-card {
+            padding: clamp(22px, 4vw, 32px);
+        }
+
+        .details-card h2 {
+            margin-bottom: 16px;
+        }
+
+        .details-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .notice {
+            padding: 14px 16px;
+            border-left: 3px solid var(--clay);
+            border-radius: 0 8px 8px 0;
+            background: #f8eee8;
+            color: #603d30;
+            font-weight: 700;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 16px;
+        }
+
+        .photo-card {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        footer {
+            padding: 20px 0 32px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: min(100% - 28px, 1040px);
+            }
+
+            .site-header {
+                padding-top: 36px;
+            }
+
+            .below-calendar {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-container {
+                min-height: 540px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .calendar-container {
+                min-height: 500px;
+            }
         }
     </style>
 </head>
 
 <body>
+    <header class="site-header container">
+        <p class="eyebrow">Sankt Hans Gränd 58 · Lund</p>
+        <h1>Välkommen till lokalen</h1>
+        <p class="intro">En gemensam mötes- och festlokal för boende på Sankt Hans Gränd.</p>
+        <nav class="actions" aria-label="Kontakt och sociala medier">
+            <a class="button" href="mailto:boka.lokal.offerkallangranden@gmail.com">Mejla för att boka</a>
+            <a class="button button-secondary" href="https://www.facebook.com/profile.php?id=61593118063363" target="_blank" rel="noopener noreferrer">Följ oss på Facebook</a>
+        </nav>
+    </header>
 
-<div class="container">
+    <main class="container">
+        <section class="calendar-section" aria-labelledby="calendar-title">
+            <div class="section-heading">
+                <h2 id="calendar-title">Se när lokalen är ledig</h2>
+                <p>Kalendern är preliminär. Skicka ett mejl för att fråga om en bokning till <a href="mailto:boka.lokal.offerkallangranden@gmail.com">boka.lokal.offerkallangranden@gmail.com</a></p>
+            </div>
+            <div class="calendar-container">
+                <iframe
+                    src="https://calendar.google.com/calendar/embed?src=boka.lokal.offerkallangranden%40gmail.com&amp;ctz=Europe%2FStockholm&amp;showTitle=0&amp;showTabs=0&amp;showPrint=0"
+                    title="Bokningskalender för lokalen på Sankt Hans Gränd"
+                    loading="lazy"
+                    scrolling="no"></iframe>
+            </div>
+        </section>
 
-    <!-- Top section with title, image, and text -->
-    <div class="header-section">
+        <div class="below-calendar">
+            <section class="details-card" aria-labelledby="booking-title">
+                <h2 id="booking-title">Bra att veta</h2>
+                <p>Lokalen bokas per dygn, från kl. 12 till kl. 12 följande dag. Du ansvarar för städningen, som ska vara klar innan kl. 12.</p>
+                <p>En förfrågan i kalendern är preliminär. Bokningen är klar först när avtalet är underskrivet och hyran är swishad.</p>
+                <p class="notice">Lokalen kan endast bokas av boende på Sankt Hans Gränd.</p>
+                <p class="notice">En bokningsförfrågan kan nekas, exempelvis på grund av tidigare olämpligt beteende, bristande städning eller andra skäl som bedöms relevanta.</p>
+                <p>Lokalen sköts helt ideellt av engagerade grannar, och vi välkomnar gärna fler som vill hjälpas åt och skapa ännu fler roliga stunder tillsammans!</p>
+            </section>
 
-        <h1>Lokalen Sankt Hans Gränd Lund</h1>
+            <section class="details-card" aria-labelledby="space-title">
+                <h2 id="space-title">Lokalen</h2>
+                <div class="photo-grid">
+                    <figure class="photo-card">
+                        <img src="lokalen_inside.jpg" alt="Interiör från lokalen på Sankt Hans Gränd" loading="lazy">
+                    </figure>
+                </div>
+            </section>
+        </div>
+    </main>
 
-        <img src="lokalen_inside.jpg" alt="Event Banner">
-
-        <p>Hej! Det här är info sida för evanemanglokalen vid Sankt Hans Gränd 58 i Lund.</p>
-
-        <p>Ni kan boka lokal genom att skicka ett mejl till <a href="mailto:boka.lokal.offerkallangranden@gmail.com">boka.lokal.offerkallangranden@gmail.com</a></p>
-
-        <p></p>Lokalen bokas alltid per dygn, från kl12 tills kl12 följande dag. Du ansvarar för allt städning och städning ska vara klar innan kl12.</p> 
-        
-        <p>Du kan kika på kalendern att se om lokalen är redan bokat för dagen du är intresserad i, men info som visas är bara preliminär. Din bokning kan alltid nekas och är först slutgiltig när du skriver på avtalet och swishar hyran.</p>
-
-        <p><b>OBS: Bara boende på Sankt Hans Gränd kan boka lokal.</b></p>
-
-    </div>
-
-    <!-- Calendar embed -->
-    <div class="calendar-container">
-        <iframe src="https://calendar.google.com/calendar/embed?src=boka.lokal.offerkallangranden%40gmail.com&ctz=Europe%2FStockholm&showTitle=0&showTabs=0&showPrint=0" style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
-    </div>
-
-</div>
-
+    <footer class="container">Sankt Hans Gränd 58 · Lund</footer>
 </body>
 </html>
